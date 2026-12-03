@@ -1,0 +1,19 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>All Recipes — Drcookbooks</title><script src="https://cdn.tailwindcss.com?plugins=forms"></script><script src="tailwind.config.js"></script><link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet"></head><body class="bg-surface text-on-surface font-body antialiased"><div id="site-header"></div>
+<main class="max-w-7xl mx-auto px-5 md:px-page-margin py-10">
+<h1 class="font-headline text-display-lg-mobile md:text-display-lg">All Recipes</h1><p class="text-muted mt-2">Find your next favorite meal</p>
+<input id="q" type="search" placeholder="Search recipes..." class="mt-6 w-full rounded-full border-outline px-5 py-3">
+<div class="grid lg:grid-cols-4 gap-8 mt-8">
+<aside class="bg-surface-subtle border border-outline-subtle rounded-lg p-5 space-y-4 h-fit">
+<label class="block text-label-lg">Category<select id="cat" class="mt-1 w-full rounded-md border-outline"><option value="">All</option><option>Breakfast</option><option>Lunch</option><option>Dinner</option></select></label>
+<label class="block text-label-lg">Diet<select id="diet" class="mt-1 w-full rounded-md border-outline"><option value="">Any</option><option>Vegan</option><option>Vegetarian</option><option>Gluten-free</option><option>Healthy</option></select></label>
+<label class="block text-label-lg">Cooking time<select id="time" class="mt-1 w-full rounded-md border-outline"><option value="999">Any</option><option value="15">Under 15 min</option><option value="30">Under 30 min</option><option value="60">Under 1 hour</option></select></label>
+<label class="block text-label-lg">Difficulty<select id="lvl" class="mt-1 w-full rounded-md border-outline"><option value="">Any</option><option>Easy</option><option>Medium</option></select></label></aside>
+<div class="lg:col-span-3"><p id="count" class="text-muted mb-4"></p><div id="results" class="grid sm:grid-cols-2 xl:grid-cols-3 gap-6"></div></div></div></main>
+<div id="site-footer"></div><script src="recipes.js"></script><script src="layout.js"></script>
+<script>
+const P=new URLSearchParams(location.search);
+if(P.get('q'))q.value=P.get('q');if(P.get('cat'))cat.value=P.get('cat');if(P.get('diet'))diet.value=P.get('diet');if(P.get('quick'))time.value='15';
+function run(){const s=q.value.toLowerCase();const l=RECIPES.filter(r=>r.t.toLowerCase().includes(s)&&(!cat.value||r.c==cat.value)&&(!diet.value||r.d.includes(diet.value))&&r.m<=+time.value&&(!lvl.value||r.l==lvl.value));
+grid('results',l);count.textContent=l.length+' recipes'}
+[q,cat,diet,time,lvl].forEach(e=>e.addEventListener('input',run));run();
+</script></body></html>
