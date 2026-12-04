@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Pricing — Drcookbooks</title><script src="https://cdn.tailwindcss.com?plugins=forms"></script><script src="tailwind.config.js"></script><link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet"></head><body class="bg-surface text-on-surface font-body antialiased"><div id="site-header"></div>
+<main class="max-w-5xl mx-auto px-5 md:px-page-margin py-12">
+<h1 class="font-headline text-display-lg-mobile md:text-display-lg text-center">Cook more. Pay less.</h1>
+<p class="text-center text-muted mt-3 text-body-lg">Free recipes for everyone. Go premium for the full collection.</p>
+<div class="grid md:grid-cols-3 gap-6 mt-10">
+<div class="border border-outline-subtle rounded-lg p-6 flex flex-col"><h2 class="font-headline text-title-lg">Free</h2><p class="text-headline-md font-headline mt-2">$0</p>
+<ul class="mt-4 space-y-2 text-body-md flex-1"><li>✓ Browse all free recipes</li><li>✓ Search and filters</li><li>✓ Weekly newsletter</li></ul>
+<a href="login.html" class="mt-6 text-center rounded-full border border-outline px-6 py-2.5 font-label text-label-lg">Sign up free</a></div>
+<div class="border-2 border-teal rounded-lg p-6 flex flex-col relative bg-chip-mint"><span class="absolute -top-3 left-6 bg-sunny-yellow text-on-sunny-yellow rounded-full px-3 py-1 text-label-sm">Best value</span><h2 class="font-headline text-title-lg">Premium</h2><p class="text-headline-md font-headline mt-2"><span id="mPrice"></span><span class="text-body-sm text-muted"> / month</span></p>
+<ul class="mt-4 space-y-2 text-body-md flex-1"><li>✓ Everything in Free</li><li>✓ Premium recipes</li><li>✓ Weekly meal plans</li><li>✓ Shopping lists</li><li>✓ Cancel anytime</li></ul>
+<button onclick="buy('membership')" class="mt-6 rounded-full bg-coral text-on-coral px-6 py-2.5 font-label text-label-lg">Join Premium</button></div>
+<div class="border border-outline-subtle rounded-lg p-6 flex flex-col"><h2 class="font-headline text-title-lg">Cookbook PDF</h2><p class="text-headline-md font-headline mt-2"><span id="pPrice"></span><span class="text-body-sm text-muted"> one time</span></p>
+<ul class="mt-4 space-y-2 text-body-md flex-1"><li>✓ 100 Recipes From Around the World</li><li>✓ Photo for every recipe</li><li>✓ Instant download</li><li>✓ Yours to keep</li></ul>
+<button onclick="buy('pdf')" class="mt-6 rounded-full bg-teal-deep text-on-teal-deep px-6 py-2.5 font-label text-label-lg">Buy the PDF</button></div></div>
+<p id="msg" class="text-center text-muted mt-8"></p></main>
+<div id="site-footer"></div><script src="layout.js"></script>
+<script>
+// EDIT PRICES HERE (placeholders; the client decides)
+const PRICES={membership:"$4.99",pdf:"$9.99"};
+mPrice.textContent=PRICES.membership;pPrice.textContent=PRICES.pdf;
+function buy(p){msg.textContent="Payments are not connected yet. Log in first; checkout will be added in the next step."}
+</script></body></html>

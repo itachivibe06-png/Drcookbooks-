@@ -1,0 +1,24 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Members — Drcookbooks</title><script src="https://cdn.tailwindcss.com?plugins=forms"></script><script src="tailwind.config.js"></script><link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet"></head><body class="bg-surface text-on-surface font-body antialiased"><div id="site-header"></div>
+<main class="max-w-3xl mx-auto px-5 py-12">
+<h1 class="font-headline text-headline-lg-mobile md:text-headline-lg">Your account</h1>
+<p id="who" class="mt-2 text-muted">Loading...</p>
+<div class="grid sm:grid-cols-2 gap-6 mt-8">
+<div class="border border-outline-subtle rounded-lg p-6"><h2 class="font-headline text-title-lg">Premium membership</h2><p id="mem" class="mt-2 text-muted"></p><a id="memLink" href="pricing.html" class="hidden mt-4 inline-block rounded-full bg-coral text-on-coral px-6 py-2.5 font-label text-label-lg">Join Premium</a></div>
+<div class="border border-outline-subtle rounded-lg p-6"><h2 class="font-headline text-title-lg">Cookbook PDF</h2><p id="pdf" class="mt-2 text-muted"></p><a id="pdfLink" href="pricing.html" class="hidden mt-4 inline-block rounded-full bg-teal-deep text-on-teal-deep px-6 py-2.5 font-label text-label-lg">Buy the PDF</a></div></div>
+<button id="out" class="mt-10 text-teal-deep font-label text-label-lg underline">Log out</button></main>
+<div id="site-footer"></div><script src="layout.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script src="config.js"></script><script src="auth.js"></script>
+<script>
+(async()=>{
+ const {data:{session}}=await sb.auth.getSession();
+ if(!session){location.href='login.html';return}
+ who.textContent='Signed in as '+session.user.email;
+ const {data:p,error}=await sb.from('profiles').select('is_member,owns_pdf,member_until').eq('id',session.user.id).maybeSingle();
+ if(error||!p){mem.textContent='Could not load your account. Please refresh.';return}
+ const active=p.is_member&&(!p.member_until||new Date(p.member_until)>new Date());
+ mem.textContent=active?'Active. You have access to all premium recipes.':'You are on the free plan.';
+ memLink.classList.toggle('hidden',active);
+ pdf.textContent=p.owns_pdf?'You own the cookbook. Your download will appear here once the PDF is uploaded.':'Not purchased yet.';
+ pdfLink.classList.toggle('hidden',p.owns_pdf);
+})();
+out.onclick=async()=>{await sb.auth.signOut();location.href='index.html'};
+</script></body></html>

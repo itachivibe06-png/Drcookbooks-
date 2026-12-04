@@ -1,0 +1,24 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Log in — Drcookbooks</title><script src="https://cdn.tailwindcss.com?plugins=forms"></script><script src="tailwind.config.js"></script><link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet"></head><body class="bg-surface text-on-surface font-body antialiased"><div id="site-header"></div>
+<main class="max-w-md mx-auto px-5 py-12">
+<h1 id="ttl" class="font-headline text-headline-lg-mobile md:text-headline-lg">Log in</h1>
+<form id="f" class="mt-6 space-y-4">
+<label id="nm" class="hidden block text-label-lg">Name<input id="name" class="mt-1 w-full rounded-md border-outline" autocomplete="name"></label>
+<label class="block text-label-lg">Email<input id="email" type="email" required class="mt-1 w-full rounded-md border-outline" autocomplete="email"></label>
+<label class="block text-label-lg">Password<input id="pw" type="password" required minlength="8" class="mt-1 w-full rounded-md border-outline" autocomplete="current-password"></label>
+<button id="go" class="w-full rounded-full bg-coral text-on-coral px-6 py-3 font-label text-label-lg">Log in</button></form>
+<p id="m" class="mt-4 text-muted" role="status"></p>
+<p class="mt-6 text-body-sm text-muted"><span id="q">New here?</span> <button id="sw" type="button" class="text-teal-deep font-label text-label-lg underline">Create an account</button></p></main>
+<div id="site-footer"></div><script src="layout.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script src="config.js"></script><script src="auth.js"></script>
+<script>
+let up=false;
+sw.onclick=()=>{up=!up;ttl.textContent=up?'Create your account':'Log in';go.textContent=up?'Sign up':'Log in';nm.classList.toggle('hidden',!up);q.textContent=up?'Have an account?':'New here?';sw.textContent=up?'Log in':'Create an account';m.textContent=''};
+f.onsubmit=async e=>{e.preventDefault();go.disabled=true;m.textContent='Please wait...';
+ const email=document.getElementById('email').value.trim(),password=pw.value;
+ let r;
+ if(up){r=await sb.auth.signUp({email,password,options:{data:{name:name.value.trim()},emailRedirectTo:location.origin+'/members.html'}});
+  if(!r.error){m.textContent='Check your email and tap the confirmation link, then log in.'}}
+ else{r=await sb.auth.signInWithPassword({email,password});if(!r.error){location.href='members.html';return}}
+ if(r.error)m.textContent=r.error.message;
+ go.disabled=false};
+sb.auth.getSession().then(({data})=>{if(data.session)location.href='members.html'});
+</script></body></html>
